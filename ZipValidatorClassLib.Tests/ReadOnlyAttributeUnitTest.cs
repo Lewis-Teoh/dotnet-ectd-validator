@@ -13,7 +13,7 @@ namespace ZipValidatorClassLib.Tests
         private const string CoverLetterFolder = "e20230801sg1234/0001/m1/sg/1-0-correspondence/1-0-1-cover-letter/";
         private const string ExcelEntryName = CoverLetterFolder + "data.xlsx";
 
-        private readonly string _packagePath = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}.zip");
+        private readonly string _packagePath = Path.Join(Path.GetTempPath(), $"{Guid.NewGuid()}.zip");
 
         public void Dispose() => File.Delete(_packagePath);
 
