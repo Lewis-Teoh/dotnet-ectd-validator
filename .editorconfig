@@ -1,0 +1,9 @@
+root = true
+
+[*.cs]
+# Catching every exception can hide a failed check.
+dotnet_diagnostic.CA1031.severity = warning
+
+# Logging micro-optimisations: not worth the extra code here.
+dotnet_diagnostic.CA1848.severity = none
+dotnet_diagnostic.CA1873.severity = none

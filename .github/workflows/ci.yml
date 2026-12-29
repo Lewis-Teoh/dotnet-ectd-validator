@@ -34,6 +34,7 @@ jobs:
       - uses: github/codeql-action/init@v4
         with:
           languages: csharp
+          queries: security-and-quality
 
       - run: dotnet build
 
@@ -53,9 +54,20 @@ jobs:
             8.0.x
             10.0.x
 
-      - run: dotnet restore
+      # Fails the job on any known vulnerability (NU1901-NU1904), or if the
+      # vulnerability data cannot be fetched (NU1900).
+      - name: Audit packages
+        run: dotnet restore
+        env:
+          NuGetAudit: 'true'
+          NuGetAuditMode: all
+          NuGetAuditLevel: low
+          WarningsAsErrors: NU1900;NU1901;NU1902;NU1903;NU1904
 
-      - run: dotnet list package --vulnerable --include-transitive
+      # Report only: this command exits 0 even when it finds vulnerabilities.
+      - name: List vulnerable packages
+        if: always()
+        run: dotnet list package --vulnerable --include-transitive
 
   test:
     name: Unit Tests
