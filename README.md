@@ -134,10 +134,17 @@ The test project includes 37+ tests covering structure validation, security chec
 
 ## CI/CD
 
-| Workflow | Trigger | Action |
+Everything runs in one workflow, `ci.yml`. Each job starts only if the previous one succeeded.
+
+| Job | What it does | Blocks publishing when |
 |---|---|---|
-| `tests.yml` | Push / PR | Runs the test suite |
-| `publish.yml` | Push to `main` (ZipValidatorClassLib changes) | Publishes NuGet package to GitHub Packages |
+| CodeQL Analysis | Security and code quality scan | The scan cannot complete (findings appear under **Security → Code scanning**) |
+| Dependency Vulnerability Check | Audits direct and indirect NuGet packages | Any package has a known vulnerability |
+| Unit Tests | Runs the test suite on .NET 8 and .NET 10 | Any test fails |
+| Build & Publish NuGet | Publishes to GitHub Packages and tags the version | — |
+
+The checks run on pull requests to `main`, pushes to `main` that change `ZipValidatorClassLib/`, and weekly.
+Publishing only happens when the workflow is started manually from `main` (**Actions → CI → Run workflow**).
 
 ## License
 
